@@ -17,6 +17,9 @@ package puppetconfig
 import (
 	"github.com/prometheus/client_golang/prometheus"
 	"gopkg.in/ini.v1"
+
+	"github.com/retailnext/puppet-agent-exporter/internal/logging"
+	"github.com/retailnext/puppet-agent-exporter/internal/puppet"
 )
 
 var configDesc = prometheus.NewDesc(
@@ -27,7 +30,7 @@ var configDesc = prometheus.NewDesc(
 )
 
 type Collector struct {
-	Logger     Logger
+	Logger     logging.Logger
 	ConfigPath string
 }
 
@@ -50,10 +53,5 @@ func (c Collector) configPath() string {
 	if c.ConfigPath != "" {
 		return c.ConfigPath
 	}
-	return "/etc/puppetlabs/puppet/puppet.conf"
-}
-
-type Logger interface {
-	Errorw(msg string, keysAndValues ...interface{})
-	Panicw(msg string, keysAndValues ...interface{})
+	return puppet.DefaultConfigFile
 }
